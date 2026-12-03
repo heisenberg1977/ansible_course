@@ -1,0 +1,18 @@
+---
+- name: Apply Rocky Linux security updates
+  hosts: rocky-test01
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Install available security updates
+      ansible.builtin.dnf:
+        name: "*"
+        state: latest
+        security: true
+        update_cache: true
+      register: patch_result
+
+    - name: Display patching results
+      ansible.builtin.debug:
+        var: patch_result
