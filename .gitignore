@@ -1,0 +1,8 @@
+# Local Ansible inventory
+/inventory.ini
+
+# Ansible troubleshooting logs
+*.log
+
+# Archived files and playbooks
+/archive/
