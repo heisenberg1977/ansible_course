@@ -1,0 +1,19 @@
+---
+- name: Targeted security remediation on Rocky Linux
+  hosts: rocky-test01
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Upgrade ca-certificates package
+      ansible.builtin.dnf:
+        name: ca-certificates
+        state: latest
+        update_only: true
+        security: true
+        update_cache: true
+      register: remediation_result
+
+    - name: Display remediation results
+      ansible.builtin.debug:
+        var: remediation_result
